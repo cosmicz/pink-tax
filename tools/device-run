@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+device=${PINKTAX_DEVICE_ID:?set PINKTAX_DEVICE_ID to your device identifier}
+mkdir -p build
+./tools/build-app "$@"
+xcrun devicectl device install app --device "$device" build/Debug-iphoneos/PinkTax.app
+xcrun devicectl device process launch --device "$device" org.pink26.pinktax

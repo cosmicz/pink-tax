@@ -1,0 +1,141 @@
+#+title: PinkTaxCore
+
+The package owns comparison evidence, deterministic eligibility and money,
+and potential-savings persistence. It uses Foundation and Swift concurrency;
+there are no external dependencies.
+
+~ProductIdentifier.identify(imageData:)~ returns every normalized product box.
+~OfferFinder.offers(for:)~ emits pending, optional cached/refreshing updates,
+and completed. Consumers process every update and retain the original offer
+time. Offer evidence carries selected variant, quantity validation, normalized
+unit, brand, specs and attributed audience quotes. Unknown remains unknown.
+The SwiftUI app owns queue priority, camera and rendering.
+
+~FixtureCatalog~ contains sanitized rehearsal data, not current offers. Its
+Walgreens and up&up examples deliberately preserve differing use or head
+features. They must not become verified premiums merely because prices differ.
+~FakeTwinMatcher~ is a test double; production injects the deterministic
+matcher and persistent store.
+
+Run from the app repository:
+
+#+begin_src sh
+swift test --package-path PinkTaxCore
+#+end_src
+
+~TwinMatcher.suitabilityRequests(product:offers:intendedUse:)~ selects the
+scanned offer and creates price-free requests for deterministically eligible
+candidates. Pass the returned judgments to ~match(product:offers:suitability:now:)~.
+Comparable judgments may approve materially different designs. Conditional
+judgments are inconclusive; absent or insufficient judgments cannot compare.
+A judgment is tied to the offers' actual evidence, not to their prices.
+
+~FreshnessPolicy.freshness(of:at:)~ must be evaluated at foreground, card open
+and action time. Under 15 minutes is fresh, under 24 hours is a saved result,
+and older data is historical. Future or missing observations are unknown.
+An adapter's persisted clock watermark also applies to UI checks; this pure
+policy cannot detect an earlier wall-clock reading by itself.
+
+~FileDodgeStore(fileURL:)~ is a throwing initializer, defaulting to Application
+Support/PinkTax/dodges.json. Own one actor for that file in the app. Saving
+revalidates the pair, amount and freshness; repeated pairs keep their original
+money snapshot. An action watermark survives relaunch, including rejected
+stale actions, to prevent clock rollback from re-enabling them. Failed writes
+preserve the in-memory ledger. Corrupt history raises an error and is retained.
+Historical saved money is retained even when its observations later expire.
+
+For a completely synthetic premium rehearsal, inject ~SyntheticFixture.product~,
+~FakeOfferFinder(offersByProductID:)~ with ~SyntheticFixture.offers(observedAt:)~,
+~FakeSuitabilityJudge(status: .comparable)~, ~DeterministicTwinMatcher()~ and
+~FakeDodgeStore()~. Keep the rehearsal label visible. The fake store accepts the
+same validated saves as production but lives in memory.
+
+~OfferLookupUpdate.selection~ holds the pinned scanned offer and alternatives.
+Roles are relations of a lookup and survive caching without per-scan UUIDs in
+offer evidence. The finder must independently verify the exact selected PDP.
+Use ~suitabilityRequests(product:lookup:intendedUse:)~ and
+~match(product:lookup:suitability:now:)~ to consume these roles. The legacy
+array overload uses exact-field matching. Raw brand/line strings do not veto
+substitute suitability before the judge runs. Among approved equal-quantity
+candidates the matcher selects the lowest price, then stable offer order.
+
+Seller inference requires positive retailer-operated pickup evidence at a named
+branch, attributed to that selected listing; missing seller text alone is not
+evidence. ~OfferContext.sellerBasis~ records explicit, inferred or unresolved.
+Different or unknown pickup stores retain an informational signed price gap;
+~Comparison.differentStores~ and ~contextWarning~ name the limitation and
+~canSave(at:)~ rejects the action. Render ~contextWarning~ prominently and use
+a conditional outline. Shipping saving additionally needs an independently
+matched destination/market. Listing audience text may supply missing label
+text; an explicit contradictory label still prevents comparison.
+
+Historical snapshots are not rejudged under a later evidence policy. Loading
+checks their positive equal-quantity USD arithmetic and unique canonical pair
+identity, migrates old keys, and retains the recorded money. Added evidence and
+context fields decode with safe defaults; absent new evidence cannot authorize
+new savings. Invalid JSON or impossible historical money raises an error while
+preserving the original file for recovery.
+
+~RecordedSuitabilityJudge(judgments:)~ replays a decision only when both evidence
+keys and the stated shopper need match. Unknown products or a different need
+return insufficient. Keep ~FakeSuitabilityJudge(status:)~ limited to explicitly
+synthetic tests; never apply blanket approval to named retailer fixtures.
+~ReviewedKitFixture~ retains the Target Christiana capture times and reviewed
+new-handle decision, including the holder/trimmer/refill differences. Its fixed
+~replayTime~ is for tests. Against the current clock it becomes saved/historical
+normally; replaying it must never reset the capture time or imply venue stock.
+
+~Comparison.presentation(at:)~ is the sole outline/action state: verifiedPremium,
+conditionalGap, equal, cheaper, saved, historical or unresolved. It revalidates
+seller and product evidence, context and freshness. ~canSave(at:)~ uses exactly
+the verifiedPremium state. The shell must switch on this state rather than the
+raw arithmetic ~verdict~; conditionalGap also shows ~contextWarning~.
+
+Any future field added to a persisted type reachable from ~DodgedItem~ must be
+optional or decoded with a safe default, with an old-schema load test. Historical
+money remains a past recorded decision and cannot authorize a new action.
+
+Starter kits use one kit as the comparison unit and carry evidenced ~handles~,
+~cartridges~, ~blades~ and ~contentsQuote~ attributes. The exact quote remains in
+the selected listing's title/details. Missing positive content evidence cannot
+compare; unequal handle/cartridge quantities are inconclusive before the model.
+Known blade design remains model-judged suitability. Disposable, cartridge and
+starter-kit formats cannot mix, even if a unit label happens to match.
+
+Store identity folds case and collapses whitespace; source display text stays
+unchanged. This normalization is shared by context checks and persisted pair
+keys. Loading pre-fix store-spelling collisions keeps the earliest money
+snapshot and does not double count later formatting duplicates. Exact duplicate
+saved IDs or identical raw pairs remain invalid. Loading does not overwrite the
+original file, and the action clock watermark retains every historical time.
+
+The offer adapter is the authority for parsing numeric kit contents from the
+selected PDP. It sets ~quantityVerified~ only after binding its handle/cartridge
+counts and blade spec to that page's title, description or features. The core
+checks positive typed counts, quote provenance and pair quantity equality; the
+suitability model must never supply or approve the counts.
+
+Generic quantities have an exact decimal amount and kind: count, net-weight oz,
+or fluid-volume flOz. New identity/evidence quantity fields are optional;
+legacy count facts resolve through the original count path. Size parsing accepts
+up to 18 significant digits and 9 fractional places and refuses extra precision
+rather than rounding. Weight and volume never compare. The evidence quantity
+is the total net amount in the priced pack; the adapter verifies all multipack
+components before setting quantityVerified. Count-based razor keys are pinned
+by golden tests captured from accepted revision 476f731.
+
+For equal quantities the normal pack verdict applies. An unequal comparable
+quantity gets UnitPriceGap, exact source amounts/prices, and conditionalUnitGap;
+it cannot save. Conditional suitability gets UnitPricePair and
+conditionalUnitPrices, with no difference or percent field. Equal-size verified
+candidates win; unit candidates use nearest amount, then cheapest equivalent
+unit price, then stable identity. Conditional fit never outranks comparable fit.
+
+Offer.unitPrice and unitPriceUnitName own per-unit arithmetic and labels.
+Comparison.direction identifies the higher side; higherPricedOffer and
+lowerPricedOffer retain actual audience labels, including unmarked.
+higherPricedPercent uses lowerPricedOffer as its named denominator; gap.percent
+and unitGap.percent remain the scanned offer relative to the alternative, so
+reversing a comparison changes that signed percentage. No numeric direction is
+promoted for conditional suitability. All current presentation states recheck
+observed data, context and freshness before enabling an action.

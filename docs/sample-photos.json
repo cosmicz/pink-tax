@@ -1,0 +1,17 @@
+[
+  {
+    "filename": "walgreens-disposables.jpg",
+    "title": "Disposable razors",
+    "credit": "Filmed by OC at Walgreens, San Francisco",
+    "movie": "IMG_5782.MOV",
+    "time_seconds": 9.0,
+    "original_sha256": "a20ebc09c159c35e082d2417ec42597141a51c84398dad63a92c3eae1ce025c9",
+    "sha256": "e63fecb774e0de01b881149e747acf2e4693e048bdcb60fcc1251bc4ebb606eb",
+    "size_bytes": 160399,
+    "dimensions": [
+      1600,
+      900
+    ],
+    "source": "Full video frame; resized and metadata stripped."
+  }
+]

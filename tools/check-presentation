@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+output=$(mktemp -t pinktax-presentation)
+trap 'rm -f "$output"' EXIT
+xcrun swiftc PinkTax/ShelfGeometry.swift Tests/PresentationChecks.swift -o "$output"
+"$output"

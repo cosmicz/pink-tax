@@ -1,0 +1,19 @@
+# Secrets never enter this repo; it goes public.
+.env
+.env.*
+Secrets.xcconfig
+*.xcconfig.local
+.DS_Store
+build/
+DerivedData/
+.build/
+.swiftpm/
+xcuserdata/
+*.xcuserstate
+
+__pycache__/
+*.pyc
+
+/PinkTax/DebugSeedPages.jsonl
+
+/PinkTax/PrivateDemoShelf.jpg

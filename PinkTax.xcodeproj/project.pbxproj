@@ -1,0 +1,142 @@
+// !$*UTF8*$!
+{
+ archiveVersion = 1;
+ classes = {};
+ objectVersion = 77;
+ objects = {
+  A10000000000000000000001 = {isa = PBXBuildFile; productRef = A10000000000000000000020; };
+  A10000000000000000000003 = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PinkTax.app; sourceTree = BUILT_PRODUCTS_DIR; };
+  A10000000000000000000004 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (A10000000000000000000001, ); runOnlyForDeploymentPostprocessing = 0; };
+  A10000000000000000000005 = {isa = PBXGroup; children = (A10000000000000000000006, A10000000000000000000007, A20000000000000000000001, A30000000000000000000001, ); sourceTree = "<group>"; };
+  A10000000000000000000006 = {isa = PBXFileSystemSynchronizedRootGroup; path = PinkTax; sourceTree = "<group>"; };
+  A10000000000000000000007 = {isa = PBXGroup; children = (A10000000000000000000003, A20000000000000000000002, A30000000000000000000002, ); name = Products; sourceTree = "<group>"; };
+  A10000000000000000000008 = {
+   isa = PBXNativeTarget;
+   buildConfigurationList = A10000000000000000000009;
+   buildPhases = (A1000000000000000000000A, A10000000000000000000004, A1000000000000000000000B, );
+   buildRules = ();
+   dependencies = ();
+   fileSystemSynchronizedGroups = (A10000000000000000000006, );
+   name = PinkTax;
+   packageProductDependencies = (A10000000000000000000020, );
+   productName = PinkTax;
+   productReference = A10000000000000000000003;
+   productType = "com.apple.product-type.application";
+  };
+  A1000000000000000000000C = {
+   isa = PBXProject;
+   attributes = {BuildIndependentTargetsInParallel = 1; LastSwiftUpdateCheck = 2620; LastUpgradeCheck = 2620; TargetAttributes = {A10000000000000000000008 = {CreatedOnToolsVersion = 26.2; }; }; };
+   buildConfigurationList = A1000000000000000000000D;
+   compatibilityVersion = "Xcode 16.0";
+   developmentRegion = en;
+   hasScannedForEncodings = 0;
+   knownRegions = (en, Base, );
+   mainGroup = A10000000000000000000005;
+   minimizedProjectReferenceProxies = 1;
+   packageReferences = (A10000000000000000000021, );
+   preferredProjectObjectVersion = 77;
+   productRefGroup = A10000000000000000000007;
+   projectDirPath = "";
+   projectRoot = "";
+   targets = (A10000000000000000000008, A20000000000000000000003, A30000000000000000000003, );
+  };
+  A1000000000000000000000B = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+  A1000000000000000000000A = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+  A1000000000000000000000E = {
+   isa = XCBuildConfiguration;
+   buildSettings = {ALWAYS_SEARCH_USER_PATHS = NO; DEBUG_INFORMATION_FORMAT = dwarf; IPHONEOS_DEPLOYMENT_TARGET = 18.0; ONLY_ACTIVE_ARCH = YES; SDKROOT = iphoneos; SWIFT_VERSION = 5.0; CLANG_ENABLE_MODULES = YES; };
+   name = Debug;
+  };
+  A1000000000000000000000F = {
+   isa = XCBuildConfiguration;
+   buildSettings = {
+    CODE_SIGN_STYLE = Automatic;
+    DEVELOPMENT_TEAM = "";
+    GENERATE_INFOPLIST_FILE = YES;
+    INFOPLIST_KEY_CFBundleDisplayName = "Pink Tax";
+    INFOPLIST_FILE = Config/Info.plist;
+    INFOPLIST_KEY_NSCameraUsageDescription = "Photograph a few shelf products to compare retailer website prices.";
+    INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+    INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+    INFOPLIST_KEY_UISupportedInterfaceOrientations = UIInterfaceOrientationPortrait;
+    MARKETING_VERSION = 1.0;
+    CURRENT_PROJECT_VERSION = 1;
+    PRODUCT_BUNDLE_IDENTIFIER = org.pink26.pinktax;
+    PRODUCT_NAME = "$(TARGET_NAME)";
+    TARGETED_DEVICE_FAMILY = 1;
+    SWIFT_EMIT_LOC_STRINGS = YES;
+    SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+    ENABLE_TESTABILITY = YES;
+   };
+   name = Debug;
+  };
+  A10000000000000000000009 = {isa = XCConfigurationList; buildConfigurations = (A1000000000000000000000F, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Debug; };
+  A1000000000000000000000D = {isa = XCConfigurationList; buildConfigurations = (A1000000000000000000000E, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Debug; };
+  A10000000000000000000020 = {isa = XCSwiftPackageProductDependency; productName = PinkTaxCore; };
+  A10000000000000000000021 = {isa = XCLocalSwiftPackageReference; relativePath = PinkTaxCore; };
+  A20000000000000000000001 = {isa = PBXFileSystemSynchronizedRootGroup; path = PinkTaxTests; sourceTree = "<group>"; };
+  A20000000000000000000002 = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PinkTaxTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+  A20000000000000000000003 = {
+   isa = PBXNativeTarget;
+   buildConfigurationList = A20000000000000000000004;
+   buildPhases = (A20000000000000000000005, A20000000000000000000006, A20000000000000000000007, );
+   buildRules = ();
+   dependencies = (A20000000000000000000008, );
+   fileSystemSynchronizedGroups = (A20000000000000000000001, );
+   name = PinkTaxTests;
+   packageProductDependencies = (A10000000000000000000020, );
+   productName = PinkTaxTests;
+   productReference = A20000000000000000000002;
+   productType = "com.apple.product-type.bundle.unit-test";
+  };
+  A20000000000000000000004 = {isa = XCConfigurationList; buildConfigurations = (A2000000000000000000000A, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Debug; };
+  A20000000000000000000005 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+  A20000000000000000000006 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (A2000000000000000000000B, ); runOnlyForDeploymentPostprocessing = 0; };
+  A20000000000000000000007 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+  A20000000000000000000008 = {isa = PBXTargetDependency; target = A10000000000000000000008; targetProxy = A20000000000000000000009; };
+  A20000000000000000000009 = {isa = PBXContainerItemProxy; containerPortal = A1000000000000000000000C; proxyType = 1; remoteGlobalIDString = A10000000000000000000008; remoteInfo = PinkTax; };
+  A2000000000000000000000A = {isa = XCBuildConfiguration; buildSettings = {
+    BUNDLE_LOADER = "$(TEST_HOST)";
+    CODE_SIGN_STYLE = Automatic;
+    DEVELOPMENT_TEAM = "";
+    GENERATE_INFOPLIST_FILE = YES;
+    PRODUCT_BUNDLE_IDENTIFIER = org.pink26.pinktax.tests;
+    PRODUCT_NAME = "$(TARGET_NAME)";
+    TEST_HOST = "$(BUILT_PRODUCTS_DIR)/PinkTax.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/PinkTax";
+    TARGETED_DEVICE_FAMILY = 1;
+   }; name = Debug; };
+  A2000000000000000000000B = {isa = PBXBuildFile; productRef = A10000000000000000000020; };
+
+  A30000000000000000000001 = {isa = PBXFileSystemSynchronizedRootGroup; path = PinkTaxUITests; sourceTree = "<group>"; };
+  A30000000000000000000002 = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = PinkTaxUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+  A30000000000000000000003 = {
+   isa = PBXNativeTarget;
+   buildConfigurationList = A30000000000000000000004;
+   buildPhases = (A30000000000000000000005, A30000000000000000000006, A30000000000000000000007, );
+   buildRules = ();
+   dependencies = (A30000000000000000000008, );
+   fileSystemSynchronizedGroups = (A30000000000000000000001, );
+   name = PinkTaxUITests;
+   packageProductDependencies = ();
+   productName = PinkTaxUITests;
+   productReference = A30000000000000000000002;
+   productType = "com.apple.product-type.bundle.ui-testing";
+  };
+  A30000000000000000000004 = {isa = XCConfigurationList; buildConfigurations = (A3000000000000000000000A, ); defaultConfigurationIsVisible = 0; defaultConfigurationName = Debug; };
+  A30000000000000000000005 = {isa = PBXSourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+  A30000000000000000000006 = {isa = PBXFrameworksBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+  A30000000000000000000007 = {isa = PBXResourcesBuildPhase; buildActionMask = 2147483647; files = (); runOnlyForDeploymentPostprocessing = 0; };
+  A30000000000000000000008 = {isa = PBXTargetDependency; target = A10000000000000000000008; targetProxy = A30000000000000000000009; };
+  A30000000000000000000009 = {isa = PBXContainerItemProxy; containerPortal = A1000000000000000000000C; proxyType = 1; remoteGlobalIDString = A10000000000000000000008; remoteInfo = PinkTax; };
+  A3000000000000000000000A = {isa = XCBuildConfiguration; buildSettings = {
+    CODE_SIGN_STYLE = Automatic;
+    DEVELOPMENT_TEAM = "";
+    GENERATE_INFOPLIST_FILE = YES;
+    PRODUCT_BUNDLE_IDENTIFIER = org.pink26.pinktax.uitests;
+    PRODUCT_NAME = "$(TARGET_NAME)";
+    TEST_TARGET_NAME = PinkTax;
+    TARGETED_DEVICE_FAMILY = 1;
+   }; name = Debug; };
+ };
+ rootObject = A1000000000000000000000C;
+}

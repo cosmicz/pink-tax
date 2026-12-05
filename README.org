@@ -1,0 +1,138 @@
+#+title: Pink Tax
+
+Photograph a store shelf. Pink Tax outlines each product it recognises, finds
+a comparable product marketed to the other gender, and shows both prices with
+the evidence behind the comparison. "Dodge it" records the potential saving.
+
+Built at the Draki Pink Hackathon, San Francisco, 2026-12-04. Native iOS,
+SwiftUI, Apple SDKs only, no third-party packages.
+
+* What it does
+1. The camera opens first. One photo of a shelf section with a few products.
+   A photo from the library or the bundled sample photo goes through the
+   same scan. The sample is a photo of a Walgreens razor aisle in San
+   Francisco taken by the team, labelled "Sample photo" on screen. The demo
+   video also scans a composed image of four manufacturer pack shots, labelled
+   "Composed demo image" in the app. That image is not a store photo and is
+   not part of this repository.
+2. A vision model reads each pack: brand, product line, variant and the
+   printed pack count. Each product gets an outline on the photo.
+3. For each product the app fetches the retailer's own product page and a
+   counterpart page: the same kind of product, marketed to the other gender
+   or not marketed to a gender, preferably the same brand family and the same
+   pack size.
+4. A language model that never sees a price judges whether the two products
+   serve the same ordinary use, and must quote both listings.
+5. Plain code compares the prices. The outline is stronger the larger the
+   observed gap. Tapping a product opens a card with both products, both
+   prices, the differences between them and the reason when no comparison
+   could be made.
+
+The comparison runs in both directions. A men's product that costs more than
+its counterpart is reported the same way, and an equal or lower price is
+reported as such.
+
+* Evidence rules
+The app states a price gap only when all of these hold. Otherwise the card
+says what is missing.
+
+- Both prices come from the same retailer, the same kind of offer and the
+  same offer terms, read from product pages at scan time. A recorded page
+  never supplies a shown price. A sale price is not compared with a regular
+  price.
+- The photographed product is matched to exactly one listing. A pack count
+  read from the label that contradicts the listing excludes that listing.
+  An ambiguous match is no match.
+- Pack sizes are verified from the listings and use the same unit. Packs of
+  different sizes give a per-unit observation with its condition stated. They
+  never give a verified premium or a saving.
+- The audience of each product is supported by listing or label text. Pack
+  colour is never used to decide whom a product is marketed to. A product
+  sold for both men and women is not used as either side.
+- The suitability judgment is made without prices, on listing text treated as
+  untrusted data. Every quote it returns is checked against the page text.
+  A judgment without quotes from both listings is discarded.
+- The percentage is relative to the lower-priced product named in the sentence. Arithmetic is integer
+  cents in code. No model computes or sees money.
+- A saving can be recorded only while both observations are fresh.
+
+* Limits
+- Walgreens.com is the only retailer in this revision. There is no store
+  detection and no comparison across retailers.
+- Prices are Walgreens.com online prices for a shipped order: the amount the
+  product page shows under "When ordered online", used only when the same
+  page offers shipping with an arrival window. Shipping cost is not included.
+  They are not the shelf tags of the store you are standing in and can differ
+  by destination.
+- Promotions such as multi-buy offers, coupons and membership rewards are not
+  applied to the compared price.
+- Counterparts are nominated from a catalogue of Walgreens.com product pages
+  recorded on 2026-12-04. The catalogue is not part of this repository.
+  Without it the app falls back to a live web search, which is slower and
+  finds fewer counterparts.
+- Disposable razors are the only tested path. Other categories are not
+  supported in this revision.
+- The vision model can misread a pack, and its wording varies between reads
+  of the same photo. When it cannot read the pack count, or the listing does
+  not confirm the variant it read, the app makes no comparison. It may show one possible Walgreens.com
+  listing with its price, labelled as not confirmed for the pack in the
+  photo, or a search link. Scanning again can succeed.
+- On a real shelf photo many outlines end without a comparison, because the
+  pack count or variant cannot be confirmed from shelf distance.
+- A counterpart from the same brand family is preferred, first at the same
+  pack size, then at any pack size (a per-unit observation). Another brand is
+  used only when the brand family has none, and such a pair compares two
+  different products, not two versions of one.
+- The suitability model does not give the same answer on every run. In our
+  measurements roughly one in ten judgments on a valid pair was discarded by
+  the quote check, which shows as "no comparison", never as a wrong price.
+- A price gap between two products is an observation about those two
+  listings on that day. The products differ, and the card lists how.
+- The app shows one counterpart per product. Another comparable product can
+  be priced differently, including in the other direction. Counterparts are
+  never chosen by the size of the gap.
+- There is no backend. The app calls the model and page-retrieval services
+  directly, so a working build contains service keys. Such a build is for
+  the developer's own device only and is never distributed.
+
+* Build
+Requires Xcode with an iOS 18 SDK. Without keys the app builds and runs with
+the labelled rehearsal sample only.
+
+#+begin_src sh
+tools/check-presentation
+swift test --package-path PinkTaxCore
+tools/build-app --simulator
+#+end_src
+
+For live scans, put your own keys in a file outside the repository:
+
+#+begin_src text
+OPENAI_API_KEY=...
+CONTEXT_DEV_API_KEY=...
+#+end_src
+
+#+begin_src sh
+tools/build-app --live --keys-file /path/to/keys.env
+tools/build-app --live --keys-file /path/to/keys.env --seed-file /path/to/pages.jsonl
+#+end_src
+
+The helper writes the keys to a temporary build setting outside the
+repository, removes them from the build log and refuses a seed file that
+contains a key. The built app and the Xcode build cache contain the keys.
+Do not share them. Install on a device with your own signing team and device
+identifier (see =tools/device-run=).
+
+* Structure
+- =PinkTax/= : the app target. Camera capture, the shelf photo with
+  outlines, the comparison card, saved savings.
+- =PinkTaxCore/= : a Swift package. Domain types, comparison and freshness
+  rules, and the adapters for product identification, offer lookup, the
+  suitability judgment and the offer cache. The rules have no network
+  dependency and are covered by =swift test=.
+
+* Services and tools
+OpenAI API (pack identification from the photo; price-blind suitability
+judgment). Context.dev (web search and product page retrieval). Swift,
+SwiftUI, AVFoundation, PhotosUI, Swift Testing, Xcode. Developed with Claude Code and
+Codex agents.
